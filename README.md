@@ -4,6 +4,9 @@ A prototype multi-step AI agent that reviews sanctions / PEP / adverse-media **s
 auto-closes clear false positives, and escalates everything else to a human analyst with an
 auditable, evidence-based rationale.
 
+**Live demo:** https://aml-alert-agent.streamlit.app
+(hosted version shows results produced by the local LLM; live runs there use the rules engine)
+
 > Personal prototype built in December 2026 to explore AI-driven AML alert adjudication.
 > All customers, watchlist entries and news articles are **synthetic**.
 
