@@ -1,0 +1,10 @@
+{"at": "2026-12-11T04:34:56+00:00", "actor": "agent", "alert_id": "ALT-1001", "route": "AUTO_CLOSE", "decision": "FALSE_POSITIVE", "confidence": 0.92, "source": "llm:qwen2.5:3b", "risk_score": 0}
+{"at": "2026-12-11T04:35:04+00:00", "actor": "agent", "alert_id": "ALT-1002", "route": "ESCALATE", "decision": "TRUE_MATCH", "confidence": 0.95, "source": "llm:qwen2.5:3b", "risk_score": 67}
+{"at": "2026-12-11T04:35:13+00:00", "actor": "agent", "alert_id": "ALT-1003", "route": "AUTO_CLOSE", "decision": "FALSE_POSITIVE", "confidence": 0.95, "source": "llm:qwen2.5:3b", "risk_score": 4}
+{"at": "2026-12-11T04:35:22+00:00", "actor": "agent", "alert_id": "ALT-1004", "route": "BLOCK_AND_REPORT", "decision": "TRUE_MATCH", "confidence": 1.0, "source": "llm:qwen2.5:3b", "risk_score": 100}
+{"at": "2026-12-11T04:35:32+00:00", "actor": "agent", "alert_id": "ALT-1005", "route": "ESCALATE", "decision": "NEEDS_REVIEW", "confidence": 0.8, "source": "llm:qwen2.5:3b", "risk_score": 60}
+{"at": "2026-12-11T04:35:40+00:00", "actor": "agent", "alert_id": "ALT-1006", "route": "ESCALATE", "decision": "NEEDS_REVIEW", "confidence": 0.6, "source": "llm:qwen2.5:3b", "risk_score": 12}
+{"at": "2026-12-11T04:35:49+00:00", "actor": "agent", "alert_id": "ALT-1007", "route": "ESCALATE", "decision": "TRUE_MATCH", "confidence": 1.0, "source": "llm:qwen2.5:3b", "risk_score": 80}
+{"at": "2026-12-11T04:35:58+00:00", "actor": "agent", "alert_id": "ALT-1008", "route": "ENHANCED_DUE_DILIGENCE", "decision": "TRUE_MATCH", "confidence": 1.0, "source": "llm:qwen2.5:3b", "risk_score": 80}
+{"at": "2026-12-11T04:36:08+00:00", "actor": "agent", "alert_id": "ALT-1009", "route": "ESCALATE", "decision": "NEEDS_REVIEW", "confidence": 0.87, "source": "llm:qwen2.5:3b", "risk_score": 59}
+{"at": "2026-12-11T04:36:16+00:00", "actor": "agent", "alert_id": "ALT-1010", "route": "AUTO_CLOSE", "decision": "FALSE_POSITIVE", "confidence": 0.95, "source": "llm:qwen2.5:3b", "risk_score": 4}

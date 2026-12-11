@@ -1,0 +1,276 @@
+[
+  {
+    "alert_id": "ALT-1001",
+    "created": "2026-12-01T09:12:00Z",
+    "list_type": "SANCTIONS",
+    "customer": {
+      "type": "INDIVIDUAL",
+      "name": "Jan Kowalski",
+      "dob": "1988-04-02",
+      "nationality": "PL",
+      "id_number": "PL-AXK448211",
+      "occupation": "Software developer"
+    },
+    "watchlist": {
+      "type": "INDIVIDUAL",
+      "name": "Ivan Kovalsky",
+      "dob": "1961-11-20",
+      "nationality": "BY",
+      "id_number": null,
+      "list_name": "Demo Sanctions List (synthetic)",
+      "reason": "Senior official of a sanctioned procurement network"
+    },
+    "context": {
+      "kyc_notes": "Customer since 2019. Salaried employee, monthly payroll inflows from a Polish IT company.",
+      "adverse_media": [],
+      "prior_alerts": [
+        {"date": "2025-06-10", "outcome": "FALSE_POSITIVE", "note": "Same watchlist entry, closed by analyst: DOB and nationality mismatch."}
+      ]
+    }
+  },
+  {
+    "alert_id": "ALT-1002",
+    "created": "2026-12-01T09:40:00Z",
+    "list_type": "SANCTIONS",
+    "customer": {
+      "type": "INDIVIDUAL",
+      "name": "Mohamed El-Sayed Hassan",
+      "dob": "1979-06-14",
+      "nationality": "EG",
+      "id_number": "EG-A1937720",
+      "occupation": "Import/export trader"
+    },
+    "watchlist": {
+      "type": "INDIVIDUAL",
+      "name": "Muhammad Al Sayyid Hasan",
+      "dob": "1979",
+      "nationality": "EG",
+      "id_number": null,
+      "list_name": "Demo Sanctions List (synthetic)",
+      "reason": "Alleged financier for a designated armed group"
+    },
+    "context": {
+      "kyc_notes": "Onboarded 2024. Trading company director, frequent USD wires to several jurisdictions.",
+      "adverse_media": [],
+      "prior_alerts": []
+    }
+  },
+  {
+    "alert_id": "ALT-1003",
+    "created": "2026-12-01T10:05:00Z",
+    "list_type": "PEP",
+    "customer": {
+      "type": "INDIVIDUAL",
+      "name": "Anna Nowak",
+      "dob": "1992-09-30",
+      "nationality": "PL",
+      "id_number": "PL-BZT901233",
+      "occupation": "Nurse"
+    },
+    "watchlist": {
+      "type": "INDIVIDUAL",
+      "name": "Anna Novak",
+      "dob": "1958-02-11",
+      "nationality": "CZ",
+      "id_number": null,
+      "list_name": "Demo PEP List (synthetic)",
+      "reason": "Former deputy regional minister"
+    },
+    "context": {
+      "kyc_notes": "Retail customer, salary from a public hospital, low-value card spending.",
+      "adverse_media": [],
+      "prior_alerts": []
+    }
+  },
+  {
+    "alert_id": "ALT-1004",
+    "created": "2026-12-01T10:31:00Z",
+    "list_type": "SANCTIONS",
+    "customer": {
+      "type": "INDIVIDUAL",
+      "name": "Dmitriy Volkonskiy",
+      "dob": "1971-03-08",
+      "nationality": "XR",
+      "id_number": "XR-7710045821",
+      "occupation": "Company owner"
+    },
+    "watchlist": {
+      "type": "INDIVIDUAL",
+      "name": "Dmitri Volkonsky",
+      "dob": "1971-03-08",
+      "nationality": "XR",
+      "id_number": "XR-7710045821",
+      "list_name": "Demo Sanctions List (synthetic)",
+      "reason": "Owner of a designated metals trading group"
+    },
+    "context": {
+      "kyc_notes": "Opened account 3 weeks ago. Large incoming transfer pending from an offshore entity.",
+      "adverse_media": ["Synthetic article: 'Metals tycoon named in new sanctions package' (2026-10)"],
+      "prior_alerts": []
+    }
+  },
+  {
+    "alert_id": "ALT-1005",
+    "created": "2026-12-01T11:02:00Z",
+    "list_type": "SANCTIONS",
+    "customer": {
+      "type": "INDIVIDUAL",
+      "name": "Li Wei",
+      "dob": null,
+      "nationality": "CN",
+      "id_number": null,
+      "occupation": "Unknown"
+    },
+    "watchlist": {
+      "type": "INDIVIDUAL",
+      "name": "Li Wei",
+      "dob": "1970",
+      "nationality": "CN",
+      "id_number": null,
+      "list_name": "Demo Sanctions List (synthetic)",
+      "reason": "Procurement agent for a designated weapons programme"
+    },
+    "context": {
+      "kyc_notes": "Beneficiary on an incoming payment. No customer profile; DOB and ID not provided by remitting bank.",
+      "adverse_media": [],
+      "prior_alerts": []
+    }
+  },
+  {
+    "alert_id": "ALT-1006",
+    "created": "2026-12-01T11:30:00Z",
+    "list_type": "SANCTIONS",
+    "customer": {
+      "type": "ENTITY",
+      "name": "Nordic Star Shipping AS",
+      "dob": null,
+      "nationality": "NO",
+      "id_number": "NO-REG-918273645",
+      "occupation": "Ferry and logistics operator"
+    },
+    "watchlist": {
+      "type": "ENTITY",
+      "name": "North Star Shipping LLC",
+      "dob": null,
+      "nationality": "XS",
+      "id_number": "XS-REG-55120",
+      "list_name": "Demo Sanctions List (synthetic)",
+      "reason": "Vessel operator used for sanctions evasion"
+    },
+    "context": {
+      "kyc_notes": "Corporate client since 2015, audited financials, regulated Norwegian ferry operator.",
+      "adverse_media": [],
+      "prior_alerts": [
+        {"date": "2026-02-03", "outcome": "FALSE_POSITIVE", "note": "Different registration number and jurisdiction."}
+      ]
+    }
+  },
+  {
+    "alert_id": "ALT-1007",
+    "created": "2026-12-01T12:15:00Z",
+    "list_type": "ADVERSE_MEDIA",
+    "customer": {
+      "type": "INDIVIDUAL",
+      "name": "Ahmed Karimi",
+      "dob": "1990-01-05",
+      "nationality": "AF",
+      "id_number": "AF-P0081234",
+      "occupation": "Money service business owner"
+    },
+    "watchlist": {
+      "type": "INDIVIDUAL",
+      "name": "Ahmad Karimi",
+      "dob": "1990-01-05",
+      "nationality": "AF",
+      "id_number": null,
+      "list_name": "Demo Adverse Media Feed (synthetic)",
+      "reason": "Named in reporting on an unlicensed remittance network"
+    },
+    "context": {
+      "kyc_notes": "Runs a small remittance shop. Cash deposits increased 3x in last quarter.",
+      "adverse_media": ["Synthetic article: 'Police probe informal transfer network' (2026-09) names an 'Ahmad Karimi, 36'"],
+      "prior_alerts": []
+    }
+  },
+  {
+    "alert_id": "ALT-1008",
+    "created": "2026-12-01T13:00:00Z",
+    "list_type": "PEP",
+    "customer": {
+      "type": "INDIVIDUAL",
+      "name": "María García López",
+      "dob": "1985-03-03",
+      "nationality": "ES",
+      "id_number": "ES-55667788K",
+      "occupation": "Public official"
+    },
+    "watchlist": {
+      "type": "INDIVIDUAL",
+      "name": "Maria Garcia Lopez",
+      "dob": "1985-03-03",
+      "nationality": "ES",
+      "id_number": null,
+      "list_name": "Demo PEP List (synthetic)",
+      "reason": "Member of a regional parliament"
+    },
+    "context": {
+      "kyc_notes": "Self-declared public official at onboarding. Salary inflows only.",
+      "adverse_media": [],
+      "prior_alerts": []
+    }
+  },
+  {
+    "alert_id": "ALT-1009",
+    "created": "2026-12-01T13:45:00Z",
+    "list_type": "SANCTIONS",
+    "customer": {
+      "type": "INDIVIDUAL",
+      "name": "Tomasz Zielinski",
+      "dob": "1975-08-12",
+      "nationality": "PL",
+      "id_number": "PL-CDE556120",
+      "occupation": "Logistics manager"
+    },
+    "watchlist": {
+      "type": "INDIVIDUAL",
+      "name": "Tomas Zelinsky",
+      "dob": "1975-12-08",
+      "nationality": "PL",
+      "id_number": null,
+      "list_name": "Demo Sanctions List (synthetic)",
+      "reason": "Facilitator of dual-use goods shipments"
+    },
+    "context": {
+      "kyc_notes": "Customer since 2021. Regular salary; occasional transfers to a freight forwarder.",
+      "adverse_media": [],
+      "prior_alerts": []
+    }
+  },
+  {
+    "alert_id": "ALT-1010",
+    "created": "2026-12-01T14:20:00Z",
+    "list_type": "SANCTIONS",
+    "customer": {
+      "type": "INDIVIDUAL",
+      "name": "Peter Smith",
+      "dob": "2003-07-19",
+      "nationality": "GB",
+      "id_number": "GB-PS7719203",
+      "occupation": "University student"
+    },
+    "watchlist": {
+      "type": "INDIVIDUAL",
+      "name": "Peter Smyth",
+      "dob": "1966-01-27",
+      "nationality": "XS",
+      "id_number": null,
+      "list_name": "Demo Sanctions List (synthetic)",
+      "reason": "Director of a designated front company"
+    },
+    "context": {
+      "kyc_notes": "Student account, small transfers from parents, Erasmus semester in Kraków.",
+      "adverse_media": [],
+      "prior_alerts": []
+    }
+  }
+]

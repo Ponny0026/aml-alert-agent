@@ -1,0 +1,1476 @@
+{
+  "ALT-1001": {
+    "alert_id": "ALT-1001",
+    "processed_at": "2026-12-11T04:34:56+00:00",
+    "risk_score": 0,
+    "decision": "FALSE_POSITIVE",
+    "confidence": 0.92,
+    "rationale": "The DOB and nationality differ by 27 years and are from different countries, which are strong contradictions. The name similarity score is 68/100, indicating a significant discrepancy. The absence of any confirming identifiers further supports the FALSE_POSITIVE decision.",
+    "key_factors": [
+      "DOB difference",
+      "Nationality difference"
+    ],
+    "source": "llm:qwen2.5:3b",
+    "route": "AUTO_CLOSE",
+    "requires_human": false,
+    "route_reasons": [
+      "False positive with confidence 0.92 and low risk score 0"
+    ],
+    "total_ms": 11703,
+    "steps": [
+      {
+        "name": "Normalize entities",
+        "kind": "code",
+        "summary": "'Jan Kowalski' -> ['jan', 'kowalski'] | 'Ivan Kovalsky' -> ['ivan', 'kovalsky']",
+        "output": {
+          "customer_tokens": [
+            "jan",
+            "kowalski"
+          ],
+          "watchlist_tokens": [
+            "ivan",
+            "kovalsky"
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Compare attributes",
+        "kind": "code",
+        "summary": "Name 68/100 · DOB MISMATCH · Nationality MISMATCH · ID MISSING",
+        "output": {
+          "name_similarity": 68,
+          "dob": {
+            "result": "MISMATCH",
+            "detail": "Birth years differ by 27 years (1988 vs 1961)"
+          },
+          "nationality": {
+            "result": "MISMATCH",
+            "detail": "Nationality/jurisdiction differs (PL vs BY)"
+          },
+          "id_number": {
+            "result": "MISSING",
+            "detail": "ID / registration number unknown on watchlist entry (neutral)"
+          },
+          "type": {
+            "result": "MATCH",
+            "detail": "Party type matches (INDIVIDUAL)"
+          }
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Gather context",
+        "kind": "lookup",
+        "summary": "0 adverse media hit(s), 1 prior decision(s)",
+        "output": {
+          "kyc_notes": "Customer since 2019. Salaried employee, monthly payroll inflows from a Polish IT company.",
+          "adverse_media": [],
+          "prior_alerts": [
+            {
+              "date": "2025-06-10",
+              "outcome": "FALSE_POSITIVE",
+              "note": "Same watchlist entry, closed by analyst: DOB and nationality mismatch."
+            }
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Risk scoring",
+        "kind": "code",
+        "summary": "Risk score 0/100",
+        "output": {
+          "risk_score": 0,
+          "contributions": [
+            {
+              "factor": "name_similarity",
+              "points": 30.6
+            },
+            {
+              "factor": "dob:MISMATCH",
+              "points": -25
+            },
+            {
+              "factor": "nationality:MISMATCH",
+              "points": -12
+            },
+            {
+              "factor": "id_number:MISSING",
+              "points": 0
+            },
+            {
+              "factor": "type:MATCH",
+              "points": 0
+            }
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "AI adjudication",
+        "kind": "llm",
+        "summary": "FALSE_POSITIVE (confidence 0.92) via llm:qwen2.5:3b",
+        "output": {
+          "decision": "FALSE_POSITIVE",
+          "confidence": 0.92,
+          "rationale": "The DOB and nationality differ by 27 years and are from different countries, which are strong contradictions. The name similarity score is 68/100, indicating a significant discrepancy. The absence of any confirming identifiers further supports the FALSE_POSITIVE decision.",
+          "key_factors": [
+            "DOB difference",
+            "Nationality difference"
+          ],
+          "source": "llm:qwen2.5:3b",
+          "prompt_sha256": "a9e57730fca7f88f"
+        },
+        "duration_ms": 11703
+      },
+      {
+        "name": "Compliance guardrails",
+        "kind": "policy",
+        "summary": "Route: AUTO_CLOSE",
+        "output": {
+          "route": "AUTO_CLOSE",
+          "requires_human": false,
+          "reasons": [
+            "False positive with confidence 0.92 and low risk score 0"
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Audit record",
+        "kind": "code",
+        "summary": "Decision trace stored for audit",
+        "output": {
+          "record_hash": "3f52895b49166e94"
+        },
+        "duration_ms": 0
+      }
+    ],
+    "analyst": null
+  },
+  "ALT-1002": {
+    "alert_id": "ALT-1002",
+    "processed_at": "2026-12-11T04:35:04+00:00",
+    "risk_score": 67,
+    "decision": "TRUE_MATCH",
+    "confidence": 0.95,
+    "rationale": "The name similarity is 100%, and the date of birth matches (1979). The nationality is the same on both sides. There are no contradictions, and the party type matches. The high confidence score (95%) further supports this conclusion.",
+    "key_factors": [
+      "name similarity",
+      "date of birth match",
+      "nationality match"
+    ],
+    "source": "llm:qwen2.5:3b",
+    "route": "ESCALATE",
+    "requires_human": true,
+    "route_reasons": [
+      "Evidence check failed: Model said TRUE_MATCH without a strong confirming identifier (or despite a contradiction). Decision not trusted, sent to analyst"
+    ],
+    "total_ms": 7748,
+    "steps": [
+      {
+        "name": "Normalize entities",
+        "kind": "code",
+        "summary": "'Mohamed El-Sayed Hassan' -> ['muhammad', 'al', 'sayed', 'hassan'] | 'Muhammad Al Sayyid Hasan' -> ['muhammad', 'al', 'sayed', 'hassan']",
+        "output": {
+          "customer_tokens": [
+            "muhammad",
+            "al",
+            "sayed",
+            "hassan"
+          ],
+          "watchlist_tokens": [
+            "muhammad",
+            "al",
+            "sayed",
+            "hassan"
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Compare attributes",
+        "kind": "code",
+        "summary": "Name 100/100 · DOB YEAR_MATCH · Nationality MATCH · ID MISSING",
+        "output": {
+          "name_similarity": 100,
+          "dob": {
+            "result": "YEAR_MATCH",
+            "detail": "Year 1979 matches; full date not available on one side"
+          },
+          "nationality": {
+            "result": "MATCH",
+            "detail": "Nationality/jurisdiction matches (EG)"
+          },
+          "id_number": {
+            "result": "MISSING",
+            "detail": "ID / registration number unknown on watchlist entry (neutral)"
+          },
+          "type": {
+            "result": "MATCH",
+            "detail": "Party type matches (INDIVIDUAL)"
+          }
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Gather context",
+        "kind": "lookup",
+        "summary": "0 adverse media hit(s), 0 prior decision(s)",
+        "output": {
+          "kyc_notes": "Onboarded 2024. Trading company director, frequent USD wires to several jurisdictions.",
+          "adverse_media": [],
+          "prior_alerts": []
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Risk scoring",
+        "kind": "code",
+        "summary": "Risk score 67/100",
+        "output": {
+          "risk_score": 67,
+          "contributions": [
+            {
+              "factor": "name_similarity",
+              "points": 45.0
+            },
+            {
+              "factor": "dob:YEAR_MATCH",
+              "points": 12
+            },
+            {
+              "factor": "nationality:MATCH",
+              "points": 10
+            },
+            {
+              "factor": "id_number:MISSING",
+              "points": 0
+            },
+            {
+              "factor": "type:MATCH",
+              "points": 0
+            }
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "AI adjudication",
+        "kind": "llm",
+        "summary": "TRUE_MATCH (confidence 0.95) via llm:qwen2.5:3b",
+        "output": {
+          "decision": "TRUE_MATCH",
+          "confidence": 0.95,
+          "rationale": "The name similarity is 100%, and the date of birth matches (1979). The nationality is the same on both sides. There are no contradictions, and the party type matches. The high confidence score (95%) further supports this conclusion.",
+          "key_factors": [
+            "name similarity",
+            "date of birth match",
+            "nationality match"
+          ],
+          "source": "llm:qwen2.5:3b",
+          "prompt_sha256": "c9cd42b5abb5ecfa"
+        },
+        "duration_ms": 7748
+      },
+      {
+        "name": "Compliance guardrails",
+        "kind": "policy",
+        "summary": "Route: ESCALATE",
+        "output": {
+          "route": "ESCALATE",
+          "requires_human": true,
+          "reasons": [
+            "Evidence check failed: Model said TRUE_MATCH without a strong confirming identifier (or despite a contradiction). Decision not trusted, sent to analyst"
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Audit record",
+        "kind": "code",
+        "summary": "Decision trace stored for audit",
+        "output": {
+          "record_hash": "96f463762113f704"
+        },
+        "duration_ms": 0
+      }
+    ],
+    "analyst": null
+  },
+  "ALT-1003": {
+    "alert_id": "ALT-1003",
+    "processed_at": "2026-12-11T04:35:13+00:00",
+    "risk_score": 4,
+    "decision": "FALSE_POSITIVE",
+    "confidence": 0.95,
+    "rationale": "The customer's date of birth and nationality differ significantly from the watchlist entry, which is a key contradiction. The watchlist entry is for a former deputy regional minister, while the customer is a nurse. The ID number is missing on the watchlist entry, which is neutral but does not confirm the match. The name similarity score is 90/100, which is close to the threshold for a TRUE_MATCH but not enough to overcome the contradictions.",
+    "key_factors": [
+      "dob",
+      "nationality"
+    ],
+    "source": "llm:qwen2.5:3b",
+    "route": "AUTO_CLOSE",
+    "requires_human": false,
+    "route_reasons": [
+      "False positive with confidence 0.95 and low risk score 4"
+    ],
+    "total_ms": 9444,
+    "steps": [
+      {
+        "name": "Normalize entities",
+        "kind": "code",
+        "summary": "'Anna Nowak' -> ['anna', 'nowak'] | 'Anna Novak' -> ['anna', 'novak']",
+        "output": {
+          "customer_tokens": [
+            "anna",
+            "nowak"
+          ],
+          "watchlist_tokens": [
+            "anna",
+            "novak"
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Compare attributes",
+        "kind": "code",
+        "summary": "Name 90/100 · DOB MISMATCH · Nationality MISMATCH · ID MISSING",
+        "output": {
+          "name_similarity": 90,
+          "dob": {
+            "result": "MISMATCH",
+            "detail": "Birth years differ by 34 years (1992 vs 1958)"
+          },
+          "nationality": {
+            "result": "MISMATCH",
+            "detail": "Nationality/jurisdiction differs (PL vs CZ)"
+          },
+          "id_number": {
+            "result": "MISSING",
+            "detail": "ID / registration number unknown on watchlist entry (neutral)"
+          },
+          "type": {
+            "result": "MATCH",
+            "detail": "Party type matches (INDIVIDUAL)"
+          }
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Gather context",
+        "kind": "lookup",
+        "summary": "0 adverse media hit(s), 0 prior decision(s)",
+        "output": {
+          "kyc_notes": "Retail customer, salary from a public hospital, low-value card spending.",
+          "adverse_media": [],
+          "prior_alerts": []
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Risk scoring",
+        "kind": "code",
+        "summary": "Risk score 4/100",
+        "output": {
+          "risk_score": 4,
+          "contributions": [
+            {
+              "factor": "name_similarity",
+              "points": 40.5
+            },
+            {
+              "factor": "dob:MISMATCH",
+              "points": -25
+            },
+            {
+              "factor": "nationality:MISMATCH",
+              "points": -12
+            },
+            {
+              "factor": "id_number:MISSING",
+              "points": 0
+            },
+            {
+              "factor": "type:MATCH",
+              "points": 0
+            }
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "AI adjudication",
+        "kind": "llm",
+        "summary": "FALSE_POSITIVE (confidence 0.95) via llm:qwen2.5:3b",
+        "output": {
+          "decision": "FALSE_POSITIVE",
+          "confidence": 0.95,
+          "rationale": "The customer's date of birth and nationality differ significantly from the watchlist entry, which is a key contradiction. The watchlist entry is for a former deputy regional minister, while the customer is a nurse. The ID number is missing on the watchlist entry, which is neutral but does not confirm the match. The name similarity score is 90/100, which is close to the threshold for a TRUE_MATCH but not enough to overcome the contradictions.",
+          "key_factors": [
+            "dob",
+            "nationality"
+          ],
+          "source": "llm:qwen2.5:3b",
+          "prompt_sha256": "5bf72942d5181637"
+        },
+        "duration_ms": 9444
+      },
+      {
+        "name": "Compliance guardrails",
+        "kind": "policy",
+        "summary": "Route: AUTO_CLOSE",
+        "output": {
+          "route": "AUTO_CLOSE",
+          "requires_human": false,
+          "reasons": [
+            "False positive with confidence 0.95 and low risk score 4"
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Audit record",
+        "kind": "code",
+        "summary": "Decision trace stored for audit",
+        "output": {
+          "record_hash": "3391ebfdd0469ee9"
+        },
+        "duration_ms": 0
+      }
+    ],
+    "analyst": null
+  },
+  "ALT-1004": {
+    "alert_id": "ALT-1004",
+    "processed_at": "2026-12-11T04:35:22+00:00",
+    "risk_score": 100,
+    "decision": "TRUE_MATCH",
+    "confidence": 1.0,
+    "rationale": "The customer's name, date of birth, nationality, and ID number all match the watchlist entry exactly. There are no contradictions, and the ID number matches, providing strong confirmation. The name similarity is 100%, which is well above the threshold for a TRUE_MATCH.",
+    "key_factors": [
+      "exact dob",
+      "nationality match",
+      "ID number match"
+    ],
+    "source": "llm:qwen2.5:3b",
+    "route": "BLOCK_AND_REPORT",
+    "requires_human": true,
+    "route_reasons": [
+      "Probable sanctions match: freeze funds pending analyst sign-off and regulatory report"
+    ],
+    "total_ms": 8703,
+    "steps": [
+      {
+        "name": "Normalize entities",
+        "kind": "code",
+        "summary": "'Dmitriy Volkonskiy' -> ['dmitry', 'volkonsky'] | 'Dmitri Volkonsky' -> ['dmitry', 'volkonsky']",
+        "output": {
+          "customer_tokens": [
+            "dmitry",
+            "volkonsky"
+          ],
+          "watchlist_tokens": [
+            "dmitry",
+            "volkonsky"
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Compare attributes",
+        "kind": "code",
+        "summary": "Name 100/100 · DOB EXACT · Nationality MATCH · ID MATCH",
+        "output": {
+          "name_similarity": 100,
+          "dob": {
+            "result": "EXACT",
+            "detail": "Both 1971-03-08"
+          },
+          "nationality": {
+            "result": "MATCH",
+            "detail": "Nationality/jurisdiction matches (XR)"
+          },
+          "id_number": {
+            "result": "MATCH",
+            "detail": "ID / registration number matches (XR-7710045821)"
+          },
+          "type": {
+            "result": "MATCH",
+            "detail": "Party type matches (INDIVIDUAL)"
+          }
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Gather context",
+        "kind": "lookup",
+        "summary": "1 adverse media hit(s), 0 prior decision(s)",
+        "output": {
+          "kyc_notes": "Opened account 3 weeks ago. Large incoming transfer pending from an offshore entity.",
+          "adverse_media": [
+            "Synthetic article: 'Metals tycoon named in new sanctions package' (2026-10)"
+          ],
+          "prior_alerts": []
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Risk scoring",
+        "kind": "code",
+        "summary": "Risk score 100/100",
+        "output": {
+          "risk_score": 100,
+          "contributions": [
+            {
+              "factor": "name_similarity",
+              "points": 45.0
+            },
+            {
+              "factor": "dob:EXACT",
+              "points": 25
+            },
+            {
+              "factor": "nationality:MATCH",
+              "points": 10
+            },
+            {
+              "factor": "id_number:MATCH",
+              "points": 40
+            },
+            {
+              "factor": "type:MATCH",
+              "points": 0
+            }
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "AI adjudication",
+        "kind": "llm",
+        "summary": "TRUE_MATCH (confidence 1.00) via llm:qwen2.5:3b",
+        "output": {
+          "decision": "TRUE_MATCH",
+          "confidence": 1.0,
+          "rationale": "The customer's name, date of birth, nationality, and ID number all match the watchlist entry exactly. There are no contradictions, and the ID number matches, providing strong confirmation. The name similarity is 100%, which is well above the threshold for a TRUE_MATCH.",
+          "key_factors": [
+            "exact dob",
+            "nationality match",
+            "ID number match"
+          ],
+          "source": "llm:qwen2.5:3b",
+          "prompt_sha256": "0bdc87e62569e36c"
+        },
+        "duration_ms": 8703
+      },
+      {
+        "name": "Compliance guardrails",
+        "kind": "policy",
+        "summary": "Route: BLOCK_AND_REPORT",
+        "output": {
+          "route": "BLOCK_AND_REPORT",
+          "requires_human": true,
+          "reasons": [
+            "Probable sanctions match: freeze funds pending analyst sign-off and regulatory report"
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Audit record",
+        "kind": "code",
+        "summary": "Decision trace stored for audit",
+        "output": {
+          "record_hash": "1e191205d475c06b"
+        },
+        "duration_ms": 0
+      }
+    ],
+    "analyst": null
+  },
+  "ALT-1005": {
+    "alert_id": "ALT-1005",
+    "processed_at": "2026-12-11T04:35:32+00:00",
+    "risk_score": 60,
+    "decision": "NEEDS_REVIEW",
+    "confidence": 0.8,
+    "rationale": "The customer and watchlist entry have matching nationalities, but the date of birth is unknown for the customer. This is a key identifier that is missing, which means we cannot confirm or contradict the match based on this information alone. The customer's DOB is unknown, and the watchlist entry specifies a DOB of 1970. Without a DOB, we cannot determine if the customer's DOB matches the watchlist entry's DOB. Therefore, we need further review to determine if the customer is the watchlisted person.",
+    "key_factors": [
+      "nationality",
+      "unknown DOB"
+    ],
+    "source": "llm:qwen2.5:3b",
+    "route": "ESCALATE",
+    "requires_human": true,
+    "route_reasons": [
+      "Model could not reach a confident decision"
+    ],
+    "total_ms": 10271,
+    "steps": [
+      {
+        "name": "Normalize entities",
+        "kind": "code",
+        "summary": "'Li Wei' -> ['li', 'wei'] | 'Li Wei' -> ['li', 'wei']",
+        "output": {
+          "customer_tokens": [
+            "li",
+            "wei"
+          ],
+          "watchlist_tokens": [
+            "li",
+            "wei"
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Compare attributes",
+        "kind": "code",
+        "summary": "Name 100/100 · DOB MISSING · Nationality MATCH · ID MISSING",
+        "output": {
+          "name_similarity": 100,
+          "dob": {
+            "result": "MISSING",
+            "detail": "Date of birth unknown on customer record (neutral)"
+          },
+          "nationality": {
+            "result": "MATCH",
+            "detail": "Nationality/jurisdiction matches (CN)"
+          },
+          "id_number": {
+            "result": "MISSING",
+            "detail": "ID / registration number unknown on both customer and watchlist (neutral)"
+          },
+          "type": {
+            "result": "MATCH",
+            "detail": "Party type matches (INDIVIDUAL)"
+          }
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Gather context",
+        "kind": "lookup",
+        "summary": "0 adverse media hit(s), 0 prior decision(s)",
+        "output": {
+          "kyc_notes": "Beneficiary on an incoming payment. No customer profile; DOB and ID not provided by remitting bank.",
+          "adverse_media": [],
+          "prior_alerts": []
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Risk scoring",
+        "kind": "code",
+        "summary": "Risk score 60/100",
+        "output": {
+          "risk_score": 60,
+          "contributions": [
+            {
+              "factor": "name_similarity",
+              "points": 45.0
+            },
+            {
+              "factor": "dob:MISSING",
+              "points": 5
+            },
+            {
+              "factor": "nationality:MATCH",
+              "points": 10
+            },
+            {
+              "factor": "id_number:MISSING",
+              "points": 0
+            },
+            {
+              "factor": "type:MATCH",
+              "points": 0
+            }
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "AI adjudication",
+        "kind": "llm",
+        "summary": "NEEDS_REVIEW (confidence 0.80) via llm:qwen2.5:3b",
+        "output": {
+          "decision": "NEEDS_REVIEW",
+          "confidence": 0.8,
+          "rationale": "The customer and watchlist entry have matching nationalities, but the date of birth is unknown for the customer. This is a key identifier that is missing, which means we cannot confirm or contradict the match based on this information alone. The customer's DOB is unknown, and the watchlist entry specifies a DOB of 1970. Without a DOB, we cannot determine if the customer's DOB matches the watchlist entry's DOB. Therefore, we need further review to determine if the customer is the watchlisted person.",
+          "key_factors": [
+            "nationality",
+            "unknown DOB"
+          ],
+          "source": "llm:qwen2.5:3b",
+          "prompt_sha256": "2a0d61eee16e19d6"
+        },
+        "duration_ms": 10271
+      },
+      {
+        "name": "Compliance guardrails",
+        "kind": "policy",
+        "summary": "Route: ESCALATE",
+        "output": {
+          "route": "ESCALATE",
+          "requires_human": true,
+          "reasons": [
+            "Model could not reach a confident decision"
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Audit record",
+        "kind": "code",
+        "summary": "Decision trace stored for audit",
+        "output": {
+          "record_hash": "6337fe8dbea17a29"
+        },
+        "duration_ms": 0
+      }
+    ],
+    "analyst": null
+  },
+  "ALT-1006": {
+    "alert_id": "ALT-1006",
+    "processed_at": "2026-12-11T04:35:40+00:00",
+    "risk_score": 12,
+    "decision": "NEEDS_REVIEW",
+    "confidence": 0.6,
+    "rationale": "The customer and watchlist entry have matching party types, but there are contradictions in nationality and ID number. The name similarity alone is not sufficient to establish a TRUE_MATCH. The KYC notes and lack of adverse media suggest a legitimate entity, but the contradictions in nationality and ID number require further review.",
+    "key_factors": [
+      "nationality contradiction",
+      "ID number contradiction"
+    ],
+    "source": "llm:qwen2.5:3b",
+    "route": "ESCALATE",
+    "requires_human": true,
+    "route_reasons": [
+      "Model could not reach a confident decision"
+    ],
+    "total_ms": 8130,
+    "steps": [
+      {
+        "name": "Normalize entities",
+        "kind": "code",
+        "summary": "'Nordic Star Shipping AS' -> ['nordic', 'star', 'shipping'] | 'North Star Shipping LLC' -> ['north', 'star', 'shipping']",
+        "output": {
+          "customer_tokens": [
+            "nordic",
+            "star",
+            "shipping"
+          ],
+          "watchlist_tokens": [
+            "north",
+            "star",
+            "shipping"
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Compare attributes",
+        "kind": "code",
+        "summary": "Name 86/100 · DOB MISSING · Nationality MISMATCH · ID MISMATCH",
+        "output": {
+          "name_similarity": 86,
+          "dob": {
+            "result": "MISSING",
+            "detail": "Date of birth unknown on both customer and watchlist (neutral)"
+          },
+          "nationality": {
+            "result": "MISMATCH",
+            "detail": "Nationality/jurisdiction differs (NO vs XS)"
+          },
+          "id_number": {
+            "result": "MISMATCH",
+            "detail": "ID / registration number differs (NO-REG-918273645 vs XS-REG-55120)"
+          },
+          "type": {
+            "result": "MATCH",
+            "detail": "Party type matches (ENTITY)"
+          }
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Gather context",
+        "kind": "lookup",
+        "summary": "0 adverse media hit(s), 1 prior decision(s)",
+        "output": {
+          "kyc_notes": "Corporate client since 2015, audited financials, regulated Norwegian ferry operator.",
+          "adverse_media": [],
+          "prior_alerts": [
+            {
+              "date": "2026-02-03",
+              "outcome": "FALSE_POSITIVE",
+              "note": "Different registration number and jurisdiction."
+            }
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Risk scoring",
+        "kind": "code",
+        "summary": "Risk score 12/100",
+        "output": {
+          "risk_score": 12,
+          "contributions": [
+            {
+              "factor": "name_similarity",
+              "points": 38.7
+            },
+            {
+              "factor": "dob:MISSING",
+              "points": 5
+            },
+            {
+              "factor": "nationality:MISMATCH",
+              "points": -12
+            },
+            {
+              "factor": "id_number:MISMATCH",
+              "points": -20
+            },
+            {
+              "factor": "type:MATCH",
+              "points": 0
+            }
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "AI adjudication",
+        "kind": "llm",
+        "summary": "NEEDS_REVIEW (confidence 0.60) via llm:qwen2.5:3b",
+        "output": {
+          "decision": "NEEDS_REVIEW",
+          "confidence": 0.6,
+          "rationale": "The customer and watchlist entry have matching party types, but there are contradictions in nationality and ID number. The name similarity alone is not sufficient to establish a TRUE_MATCH. The KYC notes and lack of adverse media suggest a legitimate entity, but the contradictions in nationality and ID number require further review.",
+          "key_factors": [
+            "nationality contradiction",
+            "ID number contradiction"
+          ],
+          "source": "llm:qwen2.5:3b",
+          "prompt_sha256": "b012f45642770b2a"
+        },
+        "duration_ms": 8129
+      },
+      {
+        "name": "Compliance guardrails",
+        "kind": "policy",
+        "summary": "Route: ESCALATE",
+        "output": {
+          "route": "ESCALATE",
+          "requires_human": true,
+          "reasons": [
+            "Model could not reach a confident decision"
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Audit record",
+        "kind": "code",
+        "summary": "Decision trace stored for audit",
+        "output": {
+          "record_hash": "693950b964f7cbb1"
+        },
+        "duration_ms": 0
+      }
+    ],
+    "analyst": null
+  },
+  "ALT-1007": {
+    "alert_id": "ALT-1007",
+    "processed_at": "2026-12-11T04:35:49+00:00",
+    "risk_score": 80,
+    "decision": "TRUE_MATCH",
+    "confidence": 1.0,
+    "rationale": "The customer's name matches the watchlist entry exactly, and both have the same date of birth and nationality. There are no contradictions, and the ID number is missing on the watchlist entry, which is neutral. The strong confirmation of the same full date of birth and nationality is sufficient to conclude that the customer is the watchlisted person.",
+    "key_factors": [
+      "name match",
+      "same DOB",
+      "same nationality"
+    ],
+    "source": "llm:qwen2.5:3b",
+    "route": "ESCALATE",
+    "requires_human": true,
+    "route_reasons": [
+      "Adverse media match: analyst must assess the allegations"
+    ],
+    "total_ms": 8906,
+    "steps": [
+      {
+        "name": "Normalize entities",
+        "kind": "code",
+        "summary": "'Ahmed Karimi' -> ['ahmad', 'karimi'] | 'Ahmad Karimi' -> ['ahmad', 'karimi']",
+        "output": {
+          "customer_tokens": [
+            "ahmad",
+            "karimi"
+          ],
+          "watchlist_tokens": [
+            "ahmad",
+            "karimi"
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Compare attributes",
+        "kind": "code",
+        "summary": "Name 100/100 · DOB EXACT · Nationality MATCH · ID MISSING",
+        "output": {
+          "name_similarity": 100,
+          "dob": {
+            "result": "EXACT",
+            "detail": "Both 1990-01-05"
+          },
+          "nationality": {
+            "result": "MATCH",
+            "detail": "Nationality/jurisdiction matches (AF)"
+          },
+          "id_number": {
+            "result": "MISSING",
+            "detail": "ID / registration number unknown on watchlist entry (neutral)"
+          },
+          "type": {
+            "result": "MATCH",
+            "detail": "Party type matches (INDIVIDUAL)"
+          }
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Gather context",
+        "kind": "lookup",
+        "summary": "1 adverse media hit(s), 0 prior decision(s)",
+        "output": {
+          "kyc_notes": "Runs a small remittance shop. Cash deposits increased 3x in last quarter.",
+          "adverse_media": [
+            "Synthetic article: 'Police probe informal transfer network' (2026-09) names an 'Ahmad Karimi, 36'"
+          ],
+          "prior_alerts": []
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Risk scoring",
+        "kind": "code",
+        "summary": "Risk score 80/100",
+        "output": {
+          "risk_score": 80,
+          "contributions": [
+            {
+              "factor": "name_similarity",
+              "points": 45.0
+            },
+            {
+              "factor": "dob:EXACT",
+              "points": 25
+            },
+            {
+              "factor": "nationality:MATCH",
+              "points": 10
+            },
+            {
+              "factor": "id_number:MISSING",
+              "points": 0
+            },
+            {
+              "factor": "type:MATCH",
+              "points": 0
+            }
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "AI adjudication",
+        "kind": "llm",
+        "summary": "TRUE_MATCH (confidence 1.00) via llm:qwen2.5:3b",
+        "output": {
+          "decision": "TRUE_MATCH",
+          "confidence": 1.0,
+          "rationale": "The customer's name matches the watchlist entry exactly, and both have the same date of birth and nationality. There are no contradictions, and the ID number is missing on the watchlist entry, which is neutral. The strong confirmation of the same full date of birth and nationality is sufficient to conclude that the customer is the watchlisted person.",
+          "key_factors": [
+            "name match",
+            "same DOB",
+            "same nationality"
+          ],
+          "source": "llm:qwen2.5:3b",
+          "prompt_sha256": "219b72edc43cdaa7"
+        },
+        "duration_ms": 8906
+      },
+      {
+        "name": "Compliance guardrails",
+        "kind": "policy",
+        "summary": "Route: ESCALATE",
+        "output": {
+          "route": "ESCALATE",
+          "requires_human": true,
+          "reasons": [
+            "Adverse media match: analyst must assess the allegations"
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Audit record",
+        "kind": "code",
+        "summary": "Decision trace stored for audit",
+        "output": {
+          "record_hash": "5f2f1b45dea7a928"
+        },
+        "duration_ms": 0
+      }
+    ],
+    "analyst": null
+  },
+  "ALT-1008": {
+    "alert_id": "ALT-1008",
+    "processed_at": "2026-12-11T04:35:58+00:00",
+    "risk_score": 80,
+    "decision": "TRUE_MATCH",
+    "confidence": 1.0,
+    "rationale": "The customer's name, date of birth, and nationality match exactly with the watchlist entry. There are no contradictions, and the ID number is missing on the watchlist entry, which is neutral. The party type also matches. The high similarity score (100/100) further supports the match.",
+    "key_factors": [
+      "name_similarity",
+      "dob_match",
+      "nationality_match"
+    ],
+    "source": "llm:qwen2.5:3b",
+    "route": "ENHANCED_DUE_DILIGENCE",
+    "requires_human": true,
+    "route_reasons": [
+      "Confirmed PEP: relationship allowed but requires enhanced due diligence"
+    ],
+    "total_ms": 8373,
+    "steps": [
+      {
+        "name": "Normalize entities",
+        "kind": "code",
+        "summary": "'María García López' -> ['maria', 'garcia', 'lopez'] | 'Maria Garcia Lopez' -> ['maria', 'garcia', 'lopez']",
+        "output": {
+          "customer_tokens": [
+            "maria",
+            "garcia",
+            "lopez"
+          ],
+          "watchlist_tokens": [
+            "maria",
+            "garcia",
+            "lopez"
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Compare attributes",
+        "kind": "code",
+        "summary": "Name 100/100 · DOB EXACT · Nationality MATCH · ID MISSING",
+        "output": {
+          "name_similarity": 100,
+          "dob": {
+            "result": "EXACT",
+            "detail": "Both 1985-03-03"
+          },
+          "nationality": {
+            "result": "MATCH",
+            "detail": "Nationality/jurisdiction matches (ES)"
+          },
+          "id_number": {
+            "result": "MISSING",
+            "detail": "ID / registration number unknown on watchlist entry (neutral)"
+          },
+          "type": {
+            "result": "MATCH",
+            "detail": "Party type matches (INDIVIDUAL)"
+          }
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Gather context",
+        "kind": "lookup",
+        "summary": "0 adverse media hit(s), 0 prior decision(s)",
+        "output": {
+          "kyc_notes": "Self-declared public official at onboarding. Salary inflows only.",
+          "adverse_media": [],
+          "prior_alerts": []
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Risk scoring",
+        "kind": "code",
+        "summary": "Risk score 80/100",
+        "output": {
+          "risk_score": 80,
+          "contributions": [
+            {
+              "factor": "name_similarity",
+              "points": 45.0
+            },
+            {
+              "factor": "dob:EXACT",
+              "points": 25
+            },
+            {
+              "factor": "nationality:MATCH",
+              "points": 10
+            },
+            {
+              "factor": "id_number:MISSING",
+              "points": 0
+            },
+            {
+              "factor": "type:MATCH",
+              "points": 0
+            }
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "AI adjudication",
+        "kind": "llm",
+        "summary": "TRUE_MATCH (confidence 1.00) via llm:qwen2.5:3b",
+        "output": {
+          "decision": "TRUE_MATCH",
+          "confidence": 1.0,
+          "rationale": "The customer's name, date of birth, and nationality match exactly with the watchlist entry. There are no contradictions, and the ID number is missing on the watchlist entry, which is neutral. The party type also matches. The high similarity score (100/100) further supports the match.",
+          "key_factors": [
+            "name_similarity",
+            "dob_match",
+            "nationality_match"
+          ],
+          "source": "llm:qwen2.5:3b",
+          "prompt_sha256": "d73bc2e3c3edca71"
+        },
+        "duration_ms": 8372
+      },
+      {
+        "name": "Compliance guardrails",
+        "kind": "policy",
+        "summary": "Route: ENHANCED_DUE_DILIGENCE",
+        "output": {
+          "route": "ENHANCED_DUE_DILIGENCE",
+          "requires_human": true,
+          "reasons": [
+            "Confirmed PEP: relationship allowed but requires enhanced due diligence"
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Audit record",
+        "kind": "code",
+        "summary": "Decision trace stored for audit",
+        "output": {
+          "record_hash": "4448dc781b4d832b"
+        },
+        "duration_ms": 0
+      }
+    ],
+    "analyst": null
+  },
+  "ALT-1009": {
+    "alert_id": "ALT-1009",
+    "processed_at": "2026-12-11T04:36:08+00:00",
+    "risk_score": 59,
+    "decision": "NEEDS_REVIEW",
+    "confidence": 0.87,
+    "rationale": "The name similarity is 87/100, which is below the threshold for a TRUE_MATCH. The date of birth is only partially matching, with the day and month transposed, which could indicate a data-entry error. The nationality matches, but the ID number is missing on the watchlist entry. These factors do not provide strong evidence for a TRUE_MATCH or FALSE_POSITIVE. Therefore, further review is needed to confirm the identity of the individual.",
+    "key_factors": [
+      "name similarity",
+      "date of birth",
+      "nationality"
+    ],
+    "source": "llm:qwen2.5:3b",
+    "route": "ESCALATE",
+    "requires_human": true,
+    "route_reasons": [
+      "Model could not reach a confident decision"
+    ],
+    "total_ms": 10142,
+    "steps": [
+      {
+        "name": "Normalize entities",
+        "kind": "code",
+        "summary": "'Tomasz Zielinski' -> ['tomasz', 'zielinski'] | 'Tomas Zelinsky' -> ['tomas', 'zelinsky']",
+        "output": {
+          "customer_tokens": [
+            "tomasz",
+            "zielinski"
+          ],
+          "watchlist_tokens": [
+            "tomas",
+            "zelinsky"
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Compare attributes",
+        "kind": "code",
+        "summary": "Name 87/100 · DOB PARTIAL · Nationality MATCH · ID MISSING",
+        "output": {
+          "name_similarity": 87,
+          "dob": {
+            "result": "PARTIAL",
+            "detail": "Same year, day/month transposed (1975-08-12 vs 1975-12-08) - possible data-entry error"
+          },
+          "nationality": {
+            "result": "MATCH",
+            "detail": "Nationality/jurisdiction matches (PL)"
+          },
+          "id_number": {
+            "result": "MISSING",
+            "detail": "ID / registration number unknown on watchlist entry (neutral)"
+          },
+          "type": {
+            "result": "MATCH",
+            "detail": "Party type matches (INDIVIDUAL)"
+          }
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Gather context",
+        "kind": "lookup",
+        "summary": "0 adverse media hit(s), 0 prior decision(s)",
+        "output": {
+          "kyc_notes": "Customer since 2021. Regular salary; occasional transfers to a freight forwarder.",
+          "adverse_media": [],
+          "prior_alerts": []
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Risk scoring",
+        "kind": "code",
+        "summary": "Risk score 59/100",
+        "output": {
+          "risk_score": 59,
+          "contributions": [
+            {
+              "factor": "name_similarity",
+              "points": 39.1
+            },
+            {
+              "factor": "dob:PARTIAL",
+              "points": 10
+            },
+            {
+              "factor": "nationality:MATCH",
+              "points": 10
+            },
+            {
+              "factor": "id_number:MISSING",
+              "points": 0
+            },
+            {
+              "factor": "type:MATCH",
+              "points": 0
+            }
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "AI adjudication",
+        "kind": "llm",
+        "summary": "NEEDS_REVIEW (confidence 0.87) via llm:qwen2.5:3b",
+        "output": {
+          "decision": "NEEDS_REVIEW",
+          "confidence": 0.87,
+          "rationale": "The name similarity is 87/100, which is below the threshold for a TRUE_MATCH. The date of birth is only partially matching, with the day and month transposed, which could indicate a data-entry error. The nationality matches, but the ID number is missing on the watchlist entry. These factors do not provide strong evidence for a TRUE_MATCH or FALSE_POSITIVE. Therefore, further review is needed to confirm the identity of the individual.",
+          "key_factors": [
+            "name similarity",
+            "date of birth",
+            "nationality"
+          ],
+          "source": "llm:qwen2.5:3b",
+          "prompt_sha256": "dcffd871ff842f86"
+        },
+        "duration_ms": 10142
+      },
+      {
+        "name": "Compliance guardrails",
+        "kind": "policy",
+        "summary": "Route: ESCALATE",
+        "output": {
+          "route": "ESCALATE",
+          "requires_human": true,
+          "reasons": [
+            "Model could not reach a confident decision"
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Audit record",
+        "kind": "code",
+        "summary": "Decision trace stored for audit",
+        "output": {
+          "record_hash": "6ee466307b173e6e"
+        },
+        "duration_ms": 0
+      }
+    ],
+    "analyst": null
+  },
+  "ALT-1010": {
+    "alert_id": "ALT-1010",
+    "processed_at": "2026-12-11T04:36:16+00:00",
+    "risk_score": 4,
+    "decision": "FALSE_POSITIVE",
+    "confidence": 0.95,
+    "rationale": "The customer's date of birth and nationality differ significantly from the watchlist entry, which is a clear contradiction. The watchlist entry is flagged as a front company director, and the customer is a student with no apparent connection to the front company. The date of birth difference is particularly strong evidence against a match.",
+    "key_factors": [
+      "date of birth difference",
+      "nationality difference"
+    ],
+    "source": "llm:qwen2.5:3b",
+    "route": "AUTO_CLOSE",
+    "requires_human": false,
+    "route_reasons": [
+      "False positive with confidence 0.95 and low risk score 4"
+    ],
+    "total_ms": 8442,
+    "steps": [
+      {
+        "name": "Normalize entities",
+        "kind": "code",
+        "summary": "'Peter Smith' -> ['peter', 'smith'] | 'Peter Smyth' -> ['peter', 'smyth']",
+        "output": {
+          "customer_tokens": [
+            "peter",
+            "smith"
+          ],
+          "watchlist_tokens": [
+            "peter",
+            "smyth"
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Compare attributes",
+        "kind": "code",
+        "summary": "Name 90/100 · DOB MISMATCH · Nationality MISMATCH · ID MISSING",
+        "output": {
+          "name_similarity": 90,
+          "dob": {
+            "result": "MISMATCH",
+            "detail": "Birth years differ by 37 years (2003 vs 1966)"
+          },
+          "nationality": {
+            "result": "MISMATCH",
+            "detail": "Nationality/jurisdiction differs (GB vs XS)"
+          },
+          "id_number": {
+            "result": "MISSING",
+            "detail": "ID / registration number unknown on watchlist entry (neutral)"
+          },
+          "type": {
+            "result": "MATCH",
+            "detail": "Party type matches (INDIVIDUAL)"
+          }
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Gather context",
+        "kind": "lookup",
+        "summary": "0 adverse media hit(s), 0 prior decision(s)",
+        "output": {
+          "kyc_notes": "Student account, small transfers from parents, Erasmus semester in Kraków.",
+          "adverse_media": [],
+          "prior_alerts": []
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Risk scoring",
+        "kind": "code",
+        "summary": "Risk score 4/100",
+        "output": {
+          "risk_score": 4,
+          "contributions": [
+            {
+              "factor": "name_similarity",
+              "points": 40.5
+            },
+            {
+              "factor": "dob:MISMATCH",
+              "points": -25
+            },
+            {
+              "factor": "nationality:MISMATCH",
+              "points": -12
+            },
+            {
+              "factor": "id_number:MISSING",
+              "points": 0
+            },
+            {
+              "factor": "type:MATCH",
+              "points": 0
+            }
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "AI adjudication",
+        "kind": "llm",
+        "summary": "FALSE_POSITIVE (confidence 0.95) via llm:qwen2.5:3b",
+        "output": {
+          "decision": "FALSE_POSITIVE",
+          "confidence": 0.95,
+          "rationale": "The customer's date of birth and nationality differ significantly from the watchlist entry, which is a clear contradiction. The watchlist entry is flagged as a front company director, and the customer is a student with no apparent connection to the front company. The date of birth difference is particularly strong evidence against a match.",
+          "key_factors": [
+            "date of birth difference",
+            "nationality difference"
+          ],
+          "source": "llm:qwen2.5:3b",
+          "prompt_sha256": "9a29a94cd0b0367e"
+        },
+        "duration_ms": 8442
+      },
+      {
+        "name": "Compliance guardrails",
+        "kind": "policy",
+        "summary": "Route: AUTO_CLOSE",
+        "output": {
+          "route": "AUTO_CLOSE",
+          "requires_human": false,
+          "reasons": [
+            "False positive with confidence 0.95 and low risk score 4"
+          ]
+        },
+        "duration_ms": 0
+      },
+      {
+        "name": "Audit record",
+        "kind": "code",
+        "summary": "Decision trace stored for audit",
+        "output": {
+          "record_hash": "09eca404f65d8238"
+        },
+        "duration_ms": 0
+      }
+    ],
+    "analyst": null
+  }
+}

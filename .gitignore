@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Runtime output (seed results live in data/)
+runs/
+
+# Build artifacts
+dist/
+
+# Personal notes - not part of the project
+JD.txt
+MEETING_SCRIPT.md
